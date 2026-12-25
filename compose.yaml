@@ -1,0 +1,12 @@
+services:
+  sculta:
+    image: ghcr.io/driemekasten/sculta-docker:${SCULTA_TAG:-latest}
+    restart: unless-stopped
+    user: "65534:65534"
+    ports:
+      - "${SCULTA_PORT:-8080}:8080"
+    environment:
+      SCULTA_WORKERS: ${SCULTA_WORKERS:-4}
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
