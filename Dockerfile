@@ -16,6 +16,8 @@ COPY --from=download /dl/sculta-mcp /usr/local/bin/sculta-mcp
 COPY --from=download /dl/LICENSE /usr/share/licenses/sculta/LICENSE
 WORKDIR /data
 EXPOSE 8081
+# mcp-proxy refuses an empty token, so drop it when unset
+ENTRYPOINT ["/bin/sh", "-c", "[ -n \"$MCP_PROXY_AUTH_TOKEN\" ] || unset MCP_PROXY_AUTH_TOKEN; exec mcp-proxy \"$@\"", "--"]
 
 # HTTP server (default target)
 FROM scratch
