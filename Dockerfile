@@ -11,7 +11,7 @@ RUN test -n "$SCULTA_VERSION" \
  && wget -q https://raw.githubusercontent.com/wrong-nebula/sculta/$SCULTA_VERSION/LICENSE
 
 # MCP server: stdio binary behind an HTTP bridge (build with --target mcp)
-FROM ghcr.io/sparfenyuk/mcp-proxy:v0.12.0-alpine AS mcp
+FROM ghcr.io/sparfenyuk/mcp-proxy:latest AS mcp
 COPY --from=download /dl/sculta-mcp /usr/local/bin/sculta-mcp
 COPY --from=download /dl/LICENSE /usr/share/licenses/sculta/LICENSE
 WORKDIR /data
