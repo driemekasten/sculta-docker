@@ -22,11 +22,16 @@ jobs:
           test -n "$tag"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
+      - name: Fetch Sculta source
+        run: |
+          git clone --depth 1 --branch "${{ steps.sculta.outputs.tag }}" https://github.com/wrong-nebula/sculta.git sculta
+          # upstream flag breaks proc-macro builds on musl; Alpine links statically by default
+          sed -i 's/ -C target-feature=+crt-static//' sculta/Dockerfile
       - uses: docker/setup-buildx-action@v4
       - name: Build image with Sculta Dockerfile
         uses: docker/build-push-action@v7
         with:
-          context: https://github.com/wrong-nebula/sculta.git#${{ steps.sculta.outputs.tag }}
+          context: sculta
           load: true
           tags: sculta:test
           cache-from: type=gha
@@ -43,7 +48,7 @@ jobs:
       - name: Publish image
         uses: docker/build-push-action@v7
         with:
-          context: https://github.com/wrong-nebula/sculta.git#${{ steps.sculta.outputs.tag }}
+          context: sculta
           push: true
           tags: |
             ghcr.io/${{ github.repository }}:latest

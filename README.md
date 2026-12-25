@@ -14,5 +14,5 @@ Docker packaging for `sculta-server`, the HTTP server of Sculta, a 3D modeling e
 
 Settings are in `.env`. The API has no authentication.
 
-The image is built daily from the latest Sculta release using Sculta's own Dockerfile.
+The image is built daily from the latest Sculta release using Sculta's own Dockerfile (one compiler flag removed so that it builds).
 Update: `docker compose pull && docker compose up -d`
