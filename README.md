@@ -1,18 +1,18 @@
 # sculta-docker
 
-Docker-Verpackung für `sculta-server`, den HTTP-Server von Sculta, einer 3D-Modellierungs-Engine für KI-Agenten.
+Docker packaging for `sculta-server`, the HTTP server of Sculta, a 3D modeling engine for AI agents.
 
-- Herkunft und Quellcode: https://github.com/wrong-nebula/sculta
-- Lizenz von Sculta: [GPL-3.0-or-later](https://github.com/wrong-nebula/sculta/blob/main/LICENSE)
-- Kein offizielles Sculta-Projekt.
-- Die Dateien in diesem Repo stehen unter MIT (siehe `LICENSE`).
+- Upstream project and source code: https://github.com/wrong-nebula/sculta
+- Sculta license: [GPL-3.0-or-later](https://github.com/wrong-nebula/sculta/blob/main/LICENSE)
+- This is not an official Sculta project.
+- The files in this repository are licensed under MIT (see `LICENSE`).
 
-## Start
+## Usage
 
     docker compose up -d
     curl http://127.0.0.1:8080/health
 
-Einstellungen stehen in `.env`. Die API hat keine Anmeldung.
+Settings are in `.env`. The API has no authentication.
 
-Das Image wird täglich mit Scultas eigenem Dockerfile aus dem neuesten Release gebaut.
+The image is built daily from the latest Sculta release using Sculta's own Dockerfile.
 Update: `docker compose pull && docker compose up -d`

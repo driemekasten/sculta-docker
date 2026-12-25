@@ -15,7 +15,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Neuestes Sculta-Release ermitteln
+      - name: Find latest Sculta release
         id: sculta
         run: |
           tag=$(git ls-remote --tags --refs --sort=-v:refname https://github.com/wrong-nebula/sculta.git 'v*' | head -n1 | sed 's|.*/||')
@@ -23,7 +23,7 @@ jobs:
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
       - uses: docker/setup-buildx-action@v4
-      - name: Image mit Scultas Dockerfile bauen
+      - name: Build image with Sculta Dockerfile
         uses: docker/build-push-action@v7
         with:
           context: https://github.com/wrong-nebula/sculta.git#${{ steps.sculta.outputs.tag }}
@@ -31,7 +31,7 @@ jobs:
           tags: sculta:test
           cache-from: type=gha
           cache-to: type=gha,mode=max
-      - name: Smoke-Test
+      - name: Smoke test
         run: |
           docker run -d -p 127.0.0.1:8080:8080 --user 65534:65534 sculta:test
           curl -sSf --retry 10 --retry-delay 1 --retry-all-errors http://127.0.0.1:8080/health
@@ -40,7 +40,7 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Image veröffentlichen
+      - name: Publish image
         uses: docker/build-push-action@v7
         with:
           context: https://github.com/wrong-nebula/sculta.git#${{ steps.sculta.outputs.tag }}
