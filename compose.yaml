@@ -10,3 +10,24 @@ services:
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
+
+  sculta-mcp:
+    image: ghcr.io/driemekasten/sculta-docker:${SCULTA_MCP_TAG:-mcp}
+    restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
+    ports:
+      - "${SCULTA_MCP_PORT:-8081}:8081"
+    command:
+      - --host=0.0.0.0
+      - --port=8081
+      - --allowed-host=${SCULTA_MCP_HOST:-localhost}:${SCULTA_MCP_PORT:-8081}
+      - --
+      - sculta-mcp
+      - --root
+      - /data
+    environment:
+      MCP_PROXY_AUTH_TOKEN: ${SCULTA_MCP_TOKEN:-}
+    volumes:
+      - ./data:/data
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]

@@ -16,3 +16,8 @@ Settings are in `.env`. The API has no authentication.
 
 The image is built daily from the static binary of the latest Sculta release.
 Update: `docker compose pull && docker compose up -d`
+
+## MCP server
+
+The `sculta-mcp` service is reachable at `http://<host>:8081/mcp` (streamable HTTP).
+Set `SCULTA_MCP_HOST` in `.env` to the host name or IP that clients use. Exported files are written to `./data`.

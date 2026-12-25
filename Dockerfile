@@ -3,11 +3,21 @@ ARG SCULTA_VERSION
 WORKDIR /dl
 RUN test -n "$SCULTA_VERSION" \
  && base=https://github.com/wrong-nebula/sculta/releases/download/$SCULTA_VERSION \
- && wget -q $base/sculta-server-linux-x86_64-musl.tar.gz $base/sculta-linux-x86_64-musl.sha256 \
+ && wget -q $base/sculta-server-linux-x86_64-musl.tar.gz $base/sculta-linux-x86_64-musl.tar.gz $base/sculta-linux-x86_64-musl.sha256 \
  && grep ' sculta-server-linux-x86_64-musl.tar.gz$' sculta-linux-x86_64-musl.sha256 | sha256sum -c - \
+ && grep ' sculta-linux-x86_64-musl.tar.gz$' sculta-linux-x86_64-musl.sha256 | sha256sum -c - \
  && tar -xzf sculta-server-linux-x86_64-musl.tar.gz \
+ && tar -xzf sculta-linux-x86_64-musl.tar.gz \
  && wget -q https://raw.githubusercontent.com/wrong-nebula/sculta/$SCULTA_VERSION/LICENSE
 
+# MCP server: stdio binary behind an HTTP bridge (build with --target mcp)
+FROM ghcr.io/sparfenyuk/mcp-proxy:v0.12.0-alpine AS mcp
+COPY --from=download /dl/sculta-mcp /usr/local/bin/sculta-mcp
+COPY --from=download /dl/LICENSE /usr/share/licenses/sculta/LICENSE
+WORKDIR /data
+EXPOSE 8081
+
+# HTTP server (default target)
 FROM scratch
 COPY --from=download /dl/sculta-server /sculta-server
 COPY --from=download /dl/LICENSE /LICENSE
